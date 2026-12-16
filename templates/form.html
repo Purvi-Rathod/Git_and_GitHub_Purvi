@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>Submit Data</title></head>
+<body>
+  <h2>Submit your details</h2>
+  {% if error %}
+    <p style="color: red;">Error: {{ error }}</p>
+  {% endif %}
+  <form method="POST">
+    <input type="text" name="name" placeholder="Name"><br><br>
+    <input type="email" name="email" placeholder="Email"><br><br>
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>
