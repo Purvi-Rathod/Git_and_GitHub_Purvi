@@ -20,6 +20,23 @@ def api():
     return jsonify(data)
 
 
+# To-Do backend route
+@app.route("/submittodoitem", methods=["POST"])
+def submit_todo_item():
+    data = request.get_json(silent=True) or request.form
+    item_name = data.get("itemName")
+    item_description = data.get("itemDescription")
+    try:
+        if not item_name or not item_description:
+            raise ValueError("itemName and itemDescription are required.")
+        client["assignment_db"]["todo_items"].insert_one(
+            {"itemName": item_name, "itemDescription": item_description}
+        )
+        return jsonify({"message": "To-Do item saved successfully"}), 201
+    except Exception as e:
+        return jsonify({"error": str(e)}), 400
+
+
 # Task 2: form page
 @app.route("/", methods=["GET", "POST"])
 def form():
